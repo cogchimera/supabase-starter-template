@@ -1,0 +1,15 @@
+# Testing dependencies
+pytest==7.4.3
+pytest-asyncio==0.21.1
+
+# Supabase client
+supabase==2.0.3
+
+# Environment variables
+python-dotenv==1.0.0
+
+# Requests for API testing
+requests==2.31.0
+
+# Optional: E2E testing
+# playwright==1.40.0

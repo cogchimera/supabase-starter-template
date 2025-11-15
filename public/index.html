@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Project Name</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Your Project Name</h1>
+            <p class="subtitle">Built with Supabase TDD AI Starter</p>
+        </header>
+
+        <main>
+            <section class="status">
+                <h2>System Status</h2>
+                <div id="connection-status" class="status-pending">
+                    Checking Supabase connection...
+                </div>
+            </section>
+
+            <section class="getting-started">
+                <h2>Getting Started</h2>
+                <ol>
+                    <li>✅ If you see this page, your setup is working!</li>
+                    <li>📝 Update the title in <code>public/index.html</code></li>
+                    <li>🎨 Customize styles in <code>public/css/main.css</code></li>
+                    <li>⚡ Add your logic in <code>public/js/app.js</code></li>
+                    <li>🚢 Deploy following <code>docs/DEPLOYMENT.md</code></li>
+                    <li>🤖 Start building with AI: <code>begin next feature</code></li>
+                </ol>
+            </section>
+
+            <section class="next-steps">
+                <h2>Next Steps</h2>
+                <ul>
+                    <li>Read <code>HUMAN_INSTRUCTIONS.md</code> for development workflow</li>
+                    <li>Check <code>features/BACKLOG.md</code> for your roadmap</li>
+                    <li>Review <code>docs/ARCHITECTURE.md</code> for patterns</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with <a href="https://supabase.com" target="_blank">Supabase</a> + Vanilla JS + AI Pair Programming</p>
+        </footer>
+    </div>
+
+    <script type="module" src="/js/supabase-client.js"></script>
+    <script type="module" src="/js/app.js"></script>
+</body>
+</html>
