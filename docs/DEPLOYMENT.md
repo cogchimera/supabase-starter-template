@@ -392,9 +392,97 @@ All work the same way - point to `public/` directory.
 
 ---
 
+## Part 12: Multiple Environment Strategy
+
+### Overview
+Many projects need separate environments for development, testing, and production.
+
+**Recommended setup:**
+- **DEV:** Active development, deploys from `dev` branch
+- **TEST/STAGING:** Beta testing, deploys from `main` branch
+- **PROD:** Production, deploys from `prod` branch or via manual trigger
+
+### Supabase Projects
+Create separate Supabase projects:
+1. `your-project-dev` - Development database
+2. `your-project-test` - Staging/beta database
+3. `your-project-prod` - Production database
+
+**Why separate projects?**
+- Prevents accidental production data corruption
+- Safe testing of migrations
+- Different API keys per environment
+
+### Setup Steps
+
+#### 1. Create Projects
+For each environment, repeat:
+1. Create Supabase project on supabase.com
+2. Save credentials (URL, anon key, service key)
+3. Link locally: `supabase link --project-ref xxx`
+
+#### 2. Environment Variables
+
+**Local (.env.dev, .env.test):**
+```bash
+# .env.dev
+SUPABASE_URL=https://xxx-dev.supabase.co
+SUPABASE_ANON_KEY=dev-anon-key
+SUPABASE_SERVICE_ROLE_KEY=dev-service-key
+
+# .env.test
+SUPABASE_URL=https://xxx-test.supabase.co
+SUPABASE_ANON_KEY=test-anon-key
+SUPABASE_SERVICE_ROLE_KEY=test-service-key
+```
+
+**Cloudflare Pages:**
+- Production environment variables (from .env.prod)
+- Preview environment variables (from .env.test)
+
+#### 3. Branch-Based Deployment
+
+**GitHub Actions workflow update:**
+```yaml
+# Deploy to different Cloudflare environments based on branch
+- name: Deploy to Cloudflare
+  run: |
+    if [ "${{ github.ref }}" == "refs/heads/prod" ]; then
+      echo "Deploying to production"
+      # Deploy to production
+    elif [ "${{ github.ref }}" == "refs/heads/main" ]; then
+      echo "Deploying to test"
+      # Deploy to test/staging
+    fi
+```
+
+#### 4. Migration Strategy
+
+**Workflow:**
+```bash
+# Test migration locally (DEV database)
+supabase db reset
+
+# Push to DEV
+supabase link --project-ref dev-project
+supabase db push
+
+# After testing, push to TEST
+supabase link --project-ref test-project
+supabase db push
+
+# After validation, push to PROD
+supabase link --project-ref prod-project
+supabase db push
+```
+
+**Pro tip:** Keep migrations in sync by testing in DEV first, always.
+
+---
+
 ## Questions?
 
-**Supabase docs:** [supabase.com/docs](https://supabase.com/docs)  
+**Supabase docs:** [supabase.com/docs](https://supabase.com/docs)
 **Cloudflare docs:** [developers.cloudflare.com/pages](https://developers.cloudflare.com/pages)
 
 **Common issues:** Check GitHub Issues in this template repo.

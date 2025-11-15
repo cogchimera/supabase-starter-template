@@ -14,6 +14,12 @@
 
 **Working with AI?** → [docs/AI_PAIRING_GUIDE.md](docs/AI_PAIRING_GUIDE.md)
 
+**Deploying to production?** → [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+
+**Building a mobile app?** → [docs/MOBILE_DEPLOYMENT.md](docs/MOBILE_DEPLOYMENT.md)
+
+**Advanced patterns?** → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+
 ---
 
 ## 📋 Quick Commands
@@ -48,7 +54,36 @@ supabase db push
 
 ## 🚢 Deployment
 
-See [GETTING_STARTED.md](GETTING_STARTED.md#deployment) for deployment instructions.
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for complete deployment instructions including:
+- Multi-environment setup (DEV/TEST/PROD)
+- Supabase production configuration
+- Cloudflare Pages deployment
+- Continuous deployment workflows
+
+See [docs/MOBILE_DEPLOYMENT.md](docs/MOBILE_DEPLOYMENT.md) for mobile app deployment to iOS and Android.
+
+---
+
+## 🎯 Advanced Patterns
+
+This template includes production-ready patterns for:
+
+**Authentication & Access:**
+- Passwordless/link-based authentication
+- Anonymous user tracking
+- Waitlist/approval workflows
+
+**Integrations:**
+- External API abstraction (swappable providers)
+- Transactional email (Edge Functions + Resend/SendGrid)
+- Image handling (local uploads + remote URLs)
+
+**Infrastructure:**
+- Multi-environment deployments
+- Mobile app support (Capacitor)
+- Environment-specific configuration
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for implementation details.
 
 ---
 
